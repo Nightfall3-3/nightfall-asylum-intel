@@ -1,36 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Nightfall Asylum Intel · TATO HQ</title>
-  <meta name="description" content="Nightfall Asylum Intel headquarters for TATO, Kingdom 141.">
-  <meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="styles.css?v=restore1">
-</head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[TATO] Potato Party · Nightfall Tracker</title><meta name="description" content="Player and alliance intelligence for TATO in Kingdom 141."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="styles.css?v=twin1"></head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="#dashboard"><span class="brand-mark">N</span><span><b>[TATO] HQ</b><small>KINGDOM 141</small></span></a>
-      <nav id="nav" aria-label="Headquarters">
-        <a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#roster" data-route="roster">Roster</a>
-        <a href="#alerts" data-route="alerts">Alerts <span id="alertBadge" class="badge">0</span></a>
-        <a href="#watchlists" data-route="watchlists">Watchlists</a><a href="#map" data-route="map">Tactical map</a>
-        <a href="#access" data-route="access">Access</a>
-      </nav>
-      <div class="sidebar-foot"><span id="apiState" class="status"><i></i>Connecting</span><small>Nightfall Systems</small></div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar"><button id="menuButton" class="icon" aria-label="Open navigation">☰</button>
-        <div><b id="pageTitle">Headquarters</b><small id="crumb">TATO · K141</small></div>
-        <div class="top-actions"><span id="freshness">Awaiting data</span><button id="unlockButton" class="button">Unlock HQ</button><button id="themeButton" class="icon" aria-label="Switch theme">◐</button></div>
-      </header>
-      <main id="app"><div class="loading"><span></span>Establishing secure uplink…</div></main>
-    </div>
-  </div>
-  <dialog id="unlockDialog"><form id="unlockForm" method="dialog" class="dialog-card">
-    <button class="dialog-x" value="cancel" aria-label="Close">×</button><p class="eyebrow">SECURE HEADQUARTERS</p><h2>Unlock private intelligence</h2>
-    <p>Enter the server-side HQ access key. It stays in this browser tab and is never saved in the public site.</p>
-    <label>HQ access key<input id="accessKey" type="password" autocomplete="current-password" required></label><p id="unlockError" class="error" role="alert"></p>
-    <button class="button primary" value="default">Unlock Headquarters</button>
-  </form></dialog>
-  <script src="app.js?v=restore2" defer></script>
-</body></html>
+<header class="site-header"><div class="nav-wrap">
+  <a class="brand" href="#dashboard"><span class="brand-mark">N</span><span><b>Nightfall Asylum</b><small>TRACKER</small></span></a>
+  <button id="menuButton" class="icon menu" aria-label="Open navigation">☰</button>
+  <nav id="nav" aria-label="Primary"><a href="#dashboard" data-route="dashboard">Home</a><a href="#roster" data-route="roster">Roster</a><a href="#map" data-route="map">World map</a><a href="#alerts" data-route="alerts">History</a><a href="#watchlists" data-route="watchlists">Watchlists</a><a href="#access" data-route="access">HQ</a></nav>
+  <div class="header-actions"><button id="searchButton" class="nav-button teal">⌕ Search</button><a class="nav-button api" href="https://nightfall-asylum-intel-api.nightf4ll.workers.dev/api/health">‹/› API</a><button id="unlockButton" class="nav-button red">Unlock HQ</button></div>
+  <div class="global-stats"><span><b id="gTracked">—</b><small>TRACKED</small></span><span><b id="gPower">—</b><small>POWER</small></span><span><b>141</b><small>SERVER</small></span><span><b id="gMembers">—</b><small>MEMBERS</small></span></div>
+  <button id="themeButton" class="icon" aria-label="Switch theme">◐</button>
+</div></header>
+<main id="app"><div class="loading"><span></span>Loading alliance intelligence…</div></main>
+<footer>Nightfall Asylum Tracker is a fan-made alliance intelligence project. It is not affiliated with the game developer. Data source: Last Asylum Tracker.</footer>
+<div hidden><span id="apiState"></span><span id="freshness"></span><span id="pageTitle"></span><span id="crumb"></span><span id="alertBadge">0</span></div>
+<dialog id="unlockDialog"><form id="unlockForm" method="dialog" class="dialog-card"><button class="dialog-x" value="cancel" aria-label="Close">×</button><p class="eyebrow">SECURE HEADQUARTERS</p><h2>Unlock private intelligence</h2><p>Enter the HQ access key. It stays in this browser tab.</p><label>HQ access key<input id="accessKey" type="password" autocomplete="current-password" required></label><p id="unlockError" class="error" role="alert"></p><button class="button primary" value="default">Unlock Headquarters</button></form></dialog>
+<script src="app.js?v=twin1" defer></script></body></html>
