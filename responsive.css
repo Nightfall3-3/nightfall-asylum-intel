@@ -1,0 +1,6 @@
+@media (min-width: 761px) and (max-width: 1250px) {
+  .nav-wrap { flex-wrap: wrap; }
+  .global-stats { order: 3; width: 100%; grid-template-columns: repeat(4, 1fr); margin-left: 0; }
+  .site-header { position: relative; }
+  .header-actions { margin-left: auto; }
+}
