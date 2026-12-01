@@ -3,32 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#070a0f">
-  <meta name="description" content="Nightfall Asylum Intel — live TATO alliance status for Kingdom 141.">
-  <title>Nightfall Asylum Intel</title>
+  <meta name="description" content="Kingdom 141 alliance roster and power intelligence for TATO.">
+  <title>Nightfall Intel · K141 TATO</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark">N</span><span><b>Nightfall</b><small>ASYLUM INTEL</small></span></a>
+    <nav aria-label="Primary"><a class="active" href="#overview">Overview</a><a href="#roster">Roster</a><a href="https://lastasylumtracker.com/servers/141" target="_blank" rel="noreferrer">Kingdom 141</a></nav>
+    <div class="top-actions"><span id="apiStatus" class="status"><i></i>Connecting</span><button id="themeButton" class="icon-button" aria-label="Switch theme">◐</button></div>
+  </header>
   <main>
-    <header>
-      <div><span class="eyebrow">KINGDOM 141 · TATO</span><h1>Nightfall Asylum Intel</h1></div>
-      <span id="status" class="status checking">Checking API…</span>
-    </header>
-    <section class="hero">
-      <p class="kicker">Operational intelligence, without the bullshit.</p>
-      <h2>The asylum is back online.</h2>
-      <p class="lede">A privacy-safe public status view backed by Cloudflare and Neon. Detailed player intelligence stays private.</p>
+    <section id="overview" class="hero panel">
+      <div>
+        <p class="eyebrow">LAST ASYLUM PLAGUE · KINGDOM 141</p>
+        <h1><span id="allianceTag">[TATO]</span> <span id="allianceName">Potato Party</span></h1>
+        <p class="subtitle">Alliance command board · live roster intelligence</p>
+        <div class="hero-meta"><span>Source: Last Asylum Tracker</span><span id="observedAt">Awaiting snapshot</span></div>
+      </div>
+      <div class="insignia" aria-hidden="true"><span>TATO</span><small>K141</small></div>
     </section>
-    <section class="grid" aria-live="polite">
-      <article><span>Alliance</span><strong id="alliance">—</strong><small id="allianceName">Awaiting data</small></article>
-      <article><span>Tracked members</span><strong id="members">—</strong><small>Current provider roster</small></article>
-      <article><span>Total power</span><strong id="power">—</strong><small>Provider-reported</small></article>
-      <article><span>Data observed</span><strong id="freshness">—</strong><small id="observed">No snapshot yet</small></article>
+    <section class="metrics" aria-label="Alliance summary">
+      <article class="metric panel"><span>Total power</span><strong id="totalPower">—</strong><small id="averagePower">— average</small></article>
+      <article class="metric panel"><span>Tracked roster</span><strong id="memberCount">—</strong><small id="rosterState">members</small></article>
+      <article class="metric panel"><span>Online now</span><strong id="onlineCount">—</strong><small id="onlineShare">provider observation</small></article>
+      <article class="metric panel"><span>Sanctuary 30</span><strong id="s30Count">—</strong><small id="s30Share">of known levels</small></article>
     </section>
-    <section class="note"><h3>What changed</h3><p>The broken server-rendered deployments were replaced with a static frontend. Database credentials and provider keys live only in the Cloudflare Worker; no private roster data is sent to this page.</p></section>
+    <section id="roster" class="roster-panel panel">
+      <div class="section-head">
+        <div><p class="eyebrow">ALLIANCE INTELLIGENCE</p><h2>Member roster</h2><p id="resultCount" class="muted">Loading current roster…</p></div>
+        <div class="controls">
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search player or ID" autocomplete="off"></label>
+          <select id="rankFilter" aria-label="Filter by rank"><option value="">All ranks</option></select>
+          <select id="statusFilter" aria-label="Filter by activity"><option value="">Any activity</option><option value="online">Online</option><option value="offline">Offline</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-sort="name">Player</th><th data-sort="rankLabel">Rank</th><th class="num" data-sort="power">Power</th><th class="num" data-sort="sanctuaryLevel">Sanctuary</th><th class="num" data-sort="kills">Kills</th><th data-sort="online">Activity</th></tr></thead>
+          <tbody id="rosterBody"><tr><td colspan="6" class="empty">Loading encrypted uplink…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="privacy-note"><b>Public intelligence boundary</b><span>Coordinates, internal notes, raw provider records, credentials, and leadership data are never sent to this page.</span></div>
+    </section>
   </main>
-  <footer>Nightfall Systems · Not affiliated with the game developer · Data source: Last Asylum Tracker</footer>
+  <footer><span>Nightfall Systems · fan-made alliance intelligence</span><span id="footerFreshness">No snapshot loaded</span></footer>
   <script src="app.js" defer></script>
 </body>
 </html>
-
