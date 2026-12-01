@@ -1,53 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Kingdom 141 alliance roster and power intelligence for TATO.">
-  <title>Nightfall Intel · K141 TATO</title>
-  <link rel="stylesheet" href="styles.css?v=f107734">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nightfall Asylum Intel · TATO HQ</title>
+  <meta name="description" content="Nightfall Asylum Intel headquarters for TATO, Kingdom 141.">
+  <meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="styles.css?v=restore1">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#overview"><span class="brand-mark">N</span><span><b>Nightfall</b><small>ASYLUM INTEL</small></span></a>
-    <nav aria-label="Primary"><a class="active" href="#overview">Overview</a><a href="#roster">Roster</a><a href="https://lastasylumtracker.com/servers/141" target="_blank" rel="noreferrer">Kingdom 141</a></nav>
-    <div class="top-actions"><span id="apiStatus" class="status"><i></i>Connecting</span><button id="themeButton" class="icon-button" aria-label="Switch theme">◐</button></div>
-  </header>
-  <main>
-    <section id="overview" class="hero panel">
-      <div>
-        <p class="eyebrow">LAST ASYLUM PLAGUE · KINGDOM 141</p>
-        <h1><span id="allianceTag">[TATO]</span> <span id="allianceName">Potato Party</span></h1>
-        <p class="subtitle">Alliance command board · live roster intelligence</p>
-        <div class="hero-meta"><span>Source: Last Asylum Tracker</span><span id="observedAt">Awaiting snapshot</span></div>
-      </div>
-      <div class="insignia" aria-hidden="true"><span>TATO</span><small>K141</small></div>
-    </section>
-    <section class="metrics" aria-label="Alliance summary">
-      <article class="metric panel"><span>Total power</span><strong id="totalPower">—</strong><small id="averagePower">— average</small></article>
-      <article class="metric panel"><span>Tracked roster</span><strong id="memberCount">—</strong><small id="rosterState">members</small></article>
-      <article class="metric panel"><span>Online now</span><strong id="onlineCount">—</strong><small id="onlineShare">provider observation</small></article>
-      <article class="metric panel"><span>Sanctuary 30</span><strong id="s30Count">—</strong><small id="s30Share">of known levels</small></article>
-    </section>
-    <section id="roster" class="roster-panel panel">
-      <div class="section-head">
-        <div><p class="eyebrow">ALLIANCE INTELLIGENCE</p><h2>Member roster</h2><p id="resultCount" class="muted">Loading current roster…</p></div>
-        <div class="controls">
-          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search player or ID" autocomplete="off"></label>
-          <select id="rankFilter" aria-label="Filter by rank"><option value="">All ranks</option></select>
-          <select id="statusFilter" aria-label="Filter by activity"><option value="">Any activity</option><option value="online">Online</option><option value="offline">Offline</option></select>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th data-sort="name">Player</th><th data-sort="rankLabel">Rank</th><th class="num" data-sort="power">Power</th><th class="num" data-sort="sanctuaryLevel">Sanctuary</th><th class="num" data-sort="kills">Kills</th><th data-sort="online">Activity</th></tr></thead>
-          <tbody id="rosterBody"><tr><td colspan="6" class="empty">Loading encrypted uplink…</td></tr></tbody>
-        </table>
-      </div>
-      <div class="privacy-note"><b>Public intelligence boundary</b><span>Coordinates, internal notes, raw provider records, credentials, and leadership data are never sent to this page.</span></div>
-    </section>
-  </main>
-  <footer><span>Nightfall Systems · fan-made alliance intelligence</span><span id="footerFreshness">No snapshot loaded</span></footer>
-  <script src="app.js?v=f107734" defer></script>
-</body>
-</html>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">N</span><span><b>[TATO] HQ</b><small>KINGDOM 141</small></span></a>
+      <nav id="nav" aria-label="Headquarters">
+        <a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#roster" data-route="roster">Roster</a>
+        <a href="#alerts" data-route="alerts">Alerts <span id="alertBadge" class="badge">0</span></a>
+        <a href="#watchlists" data-route="watchlists">Watchlists</a><a href="#map" data-route="map">Tactical map</a>
+        <a href="#access" data-route="access">Access</a>
+      </nav>
+      <div class="sidebar-foot"><span id="apiState" class="status"><i></i>Connecting</span><small>Nightfall Systems</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><button id="menuButton" class="icon" aria-label="Open navigation">☰</button>
+        <div><b id="pageTitle">Headquarters</b><small id="crumb">TATO · K141</small></div>
+        <div class="top-actions"><span id="freshness">Awaiting data</span><button id="unlockButton" class="button">Unlock HQ</button><button id="themeButton" class="icon" aria-label="Switch theme">◐</button></div>
+      </header>
+      <main id="app"><div class="loading"><span></span>Establishing secure uplink…</div></main>
+    </div>
+  </div>
+  <dialog id="unlockDialog"><form id="unlockForm" method="dialog" class="dialog-card">
+    <button class="dialog-x" value="cancel" aria-label="Close">×</button><p class="eyebrow">SECURE HEADQUARTERS</p><h2>Unlock private intelligence</h2>
+    <p>Enter the server-side HQ access key. It stays in this browser tab and is never saved in the public site.</p>
+    <label>HQ access key<input id="accessKey" type="password" autocomplete="current-password" required></label><p id="unlockError" class="error" role="alert"></p>
+    <button class="button primary" value="default">Unlock Headquarters</button>
+  </form></dialog>
+  <script src="app.js?v=restore1" defer></script>
+</body></html>
